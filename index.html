@@ -24,6 +24,7 @@ grid-template:"head" "stats" "wheel" "play" / minmax(0,1fr)}
 header{grid-area:head;width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{margin:0;font:700 clamp(38px,9vw,50px)/1.25 var(--ruqaa);color:var(--pale)}
 #day{display:block;font-size:17px;line-height:1.5;color:#fff}
+#tch{margin:auto 0 0;padding-top:10px;font-size:16px;line-height:1.5;color:#fff;text-align:center}#tch b{color:var(--pale)}
 header p{display:none}
 #snd{flex:none;width:48px;height:48px;padding:11px;background:#0006;border:1px solid #dcaa3c88;border-radius:50%;color:var(--pale)}
 #snd svg{display:block;width:100%}
@@ -39,7 +40,7 @@ dl div:first-child dd{color:var(--pale)}
 #trail .ok{background:var(--gold);border-color:var(--pale)}
 #trail .no{background:#04291f;border-color:#ff9c8a}
 /* العجلة */
-#wheel{grid-area:wheel;position:relative;width:min(calc(100vw - 16px),max(300px,calc(100dvh - 398px)),680px);aspect-ratio:1;direction:ltr;overflow:clip}
+#wheel{grid-area:wheel;position:relative;width:min(calc(100vw - 16px),max(300px,calc(100dvh - 422px)),680px);aspect-ratio:1;direction:ltr;overflow:clip}
 #wheel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #rotor{position:absolute;inset:0;pointer-events:none;will-change:transform}
 #rotor text{font:700 41px var(--ui);text-anchor:middle;direction:rtl}
@@ -51,7 +52,7 @@ dl div:first-child dd{color:var(--pale)}
 #hub{position:absolute;inset:38.5%;min-height:0;padding:0;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff3c9,#e6b94e 52%,#a87518);box-shadow:0 0 0 .5vmin #04291f,0 1.2vmin 2.4vmin #0009;color:#07402f;font:700 clamp(46px,13vmin,112px)/1 var(--ruqaa);display:grid;place-items:center}
 #hub span{translate:0 -6%}
 #hub:disabled{cursor:default}
-#play{grid-area:play;min-height:158px;width:100%;max-width:440px;text-align:center}
+#play{grid-area:play;display:flex;flex-direction:column;min-height:200px;width:100%;max-width:440px;text-align:center}
 .cta{width:100%;min-height:62px;font-size:23px;color:#07301f;background:linear-gradient(#fbe7ac,#dcaa3c);box-shadow:0 6px 0 #8c6112,0 14px 26px #0007;transition:translate .12s,box-shadow .12s}
 .cta:active:not(:disabled){translate:0 5px;box-shadow:0 1px 0 #8c6112}
 .cta:disabled{background:#6f8f6a;color:#04291f;box-shadow:none;cursor:default}
@@ -70,13 +71,14 @@ main{grid-template:"head wheel stats" auto "play wheel stats" auto / minmax(0,1f
 header{align-self:end;flex-direction:column;align-items:stretch;max-width:320px;gap:6px}
 h1{font-size:clamp(50px,5vw,76px)}
 #day{font-size:clamp(17px,1.45vw,26px);margin-bottom:8px;text-wrap:balance}
+#tch{font-size:clamp(17px,1.35vw,23px)}
 header p{display:block;margin:10px 0 0;font-size:17px}
 #snd{position:fixed;top:22px;left:22px}
 #play{align-self:start;max-width:320px}
 #stats{align-self:center;max-width:250px;grid-template-columns:1fr;gap:18px}
 dd{font-size:34px}dl div:first-child dd{font-size:84px;line-height:1.1}dt{font-size:16px}
 #trail{gap:10px;max-width:132px;justify-self:center}
-#play{min-height:214px}fieldset{flex-wrap:wrap}legend{width:100%;padding:0;text-align:center}}
+#play{min-height:262px}fieldset{flex-wrap:wrap}legend{width:100%;padding:0;text-align:center}}
 /* النوافذ */
 dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:16px;background:#021a13c9;overflow-y:auto;color:var(--ink)}
 dialog[open]{display:grid}
@@ -155,6 +157,7 @@ dialog::backdrop{background:none}
 <label><input type="radio" name="len" id="len10" value="10" checked><span>١٠</span></label>
 <label><input type="radio" name="len" id="len15" value="15"><span>١٥</span></label></fieldset>
 <button id="stop" type="button" hidden>إنهاء اللعبة وعرض النتيجة</button>
+<p id="tch">المعلمة: <b>نورة العرجاني</b></p>
 </div>
 </main>
 <dialog id="quiz" aria-labelledby="cat"><div class="card">
